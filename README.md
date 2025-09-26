@@ -1,0 +1,3 @@
+Card Detection Project
+
+This project detects playing cards from images using a YOLOv8 object detection model. We collected card images, labeled them in YOLO format, and organized them into training and validation sets. The model was trained on this dataset, and the best weights were saved as best.pt. Using these weights, the model can predict cards in new images, providing the suit, value, bounding box, and confidence score. The functionality is exposed through a FastAPI endpoint, allowing easy integration for image uploads and card detection.
