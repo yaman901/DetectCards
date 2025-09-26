@@ -1,11 +1,9 @@
+fastapi
+uvicorn[standard]
+python-multipart
+opencv-python-headless
+pandas
+Pillow
 torch
 torchvision
 ultralytics
-opencv-python
-matplotlib
-fastapi
-uvicorn
-python-multipart
-pandas
-Pillow
-seaborn
