@@ -62,10 +62,15 @@ jobs:
           tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_F83BBB319A3E464E97B95E63D7665214 }}
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_0BC5DF6D34864F7696A6C01A69CE15F3 }}
 
-      - name: 'Deploy to Azure Web App'
-        uses: azure/webapps-deploy@v3
-        id: deploy-to-webapp
-        with:
-          app-name: 'detectcards'
-          slot-name: 'Production'
+      - name: Deploy to Azure Web App with Retry
+        run: |
+          for i in 1 2 3; do
+            echo "Attempt $i: Deploying..."
+            npx azure-webapps-deploy --app-name 'detectcards' --slot-name 'Production' && break
+            echo "Deployment failed, retrying in 15 seconds..."
+            sleep 15
+          done
+        env:
+          AZURE_WEBAPP_PACKAGE_PATH: ${{ env.AZURE_WEBAPP_PACKAGE_PATH }}
+
           
