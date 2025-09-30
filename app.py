@@ -8,6 +8,11 @@ from src.utils import parse_card_name
 
 app = FastAPI()
 
+
+
+@app.get("/")
+def root():
+    return {"message": "Hello Azure!"}
 # Load the trained model once at startup
 model = YOLO("runs/detect/train3/weights/best.pt")
 
