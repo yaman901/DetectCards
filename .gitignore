@@ -1,18 +1,18 @@
 __pycache__/
-*.pkl
-*.pt
+# *.pkl
+# *.pt
 *.png
 *.jpg
 *.jpeg
 plots/
 saved_models/
 .venv/
-# Ultralytics / YOLO
-runs/
-*.pt
-*.onnx
-*.tflite
-*.weights
+# # Ultralytics / YOLO
+# runs/
+# *.pt
+# *.onnx
+# *.tflite
+# *.weights
 
 # Dataset
 data/images/train/
