@@ -1,21 +1,25 @@
 __pycache__/
-# *.pkl
-# *.pt
 *.png
 *.jpg
 *.jpeg
 plots/
 saved_models/
 .venv/
-# # Ultralytics / YOLO
+
+# Ultralytics / YOLO
+# Ignore runs folder except for committed models if needed
 # runs/
-# *.pt
 # *.onnx
 # *.tflite
 # *.weights
 
-# Dataset
+# Dataset (ignore large local datasets)
 data/images/train/
 data/images/val/
 data/labels/train/
 data/labels/val/
+
+# Do NOT ignore your model file if you want it deployed
+# Commented out to include best.pkl / best.pt
+# *.pkl
+# *.pt
